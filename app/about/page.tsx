@@ -169,8 +169,6 @@ export default function AboutPage() {
                                     software solutions. Currently working at Green Tick Nepal Pvt. Ltd, building Cybersecurity Products and
                                     implementing DevSecOps principles.
                                 </motion.p>
-
-                                {/* Stats */}
                                 <motion.div
                                     className="flex flex-wrap gap-6 justify-center lg:justify-start mb-8"
                                     initial={{ opacity: 0, y: 30 }}
@@ -190,7 +188,6 @@ export default function AboutPage() {
                                         <div className="text-sm text-gray-600">Companies Worked With</div>
                                     </div> */}
                                 </motion.div>
-
                                 {/* Action Buttons */}
                                 <motion.div
                                     className="flex flex-wrap gap-4 justify-center lg:justify-start"
@@ -247,9 +244,7 @@ export default function AboutPage() {
                         <span className="text-xs text-gray-500 mt-1">Scroll</span>
                     </motion.div>
                 </div>
-
                 <Index />
-
                 <WorkExperience />
                 {/* Volunteering Section */}
                 {/* <motion.section initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeIn}>
