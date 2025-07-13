@@ -130,8 +130,6 @@ export default function AboutPage() {
                                     </div>
                                 </motion.div>
                             </motion.div>
-
-                            {/* Content Section */}
                             <div className="w-full flex-1 text-center lg:text-left max-w-4xl">
                                 <motion.div
                                     initial={{ opacity: 0, y: 30 }}
@@ -143,7 +141,6 @@ export default function AboutPage() {
                                         Nepal
                                     </div>
                                 </motion.div>
-
                                 <motion.h1
                                     className=" font-black-ops-one text-2xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-br from-sky-600   to-gray-900 bg-clip-text text-transparent py-3"
                                     initial={{ opacity: 0, y: 30 }}
