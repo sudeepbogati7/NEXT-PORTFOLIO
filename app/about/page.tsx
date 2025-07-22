@@ -212,6 +212,7 @@ export default function AboutPage() {
                                         <Linkedin className="w-4 h-4 group-hover:scale-110 transition-transform" />
                                         LinkedIn
                                     </a>
+
                                     <a
                                         href="https://github.com/sudeepbogati7"
                                         target="_blank"
@@ -224,6 +225,9 @@ export default function AboutPage() {
                                 </motion.div>
                             </div>
                         </div>
+
+                        {/* Scroll Indicator */}
+                     
                     </div>
                 </div>
                 <div className="flex justify-center mt-8">
