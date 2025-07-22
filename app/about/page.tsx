@@ -276,9 +276,3 @@ export default function AboutPage() {
     )
 }
 
-
-
-
-
-
-
