@@ -45,9 +45,6 @@ const TimelineItem = ({
         )}
     </motion.div>
 )
-
-
-
 export default function Index(): JSX.Element {
     return (
         <ReactLenis root>
