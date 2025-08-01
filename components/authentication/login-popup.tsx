@@ -3,7 +3,6 @@
 import { useAuth } from "@/contexts/AuthContext";
 import { signInWithGoogle, signInWithGithub, logout } from "@/firebase/auth";
 import { useToast } from "@/components/ui/use-toast"
-
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Github } from "lucide-react";
@@ -61,7 +60,6 @@ export default function LoginPopup() {
             });
         }
     };
-
     const handleLogout = async () => {
         try {
             await logout();
@@ -162,3 +160,4 @@ function GoogleIcon({ className }: { className?: string }) {
         </svg>
     );
 }
+
