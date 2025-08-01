@@ -75,7 +75,6 @@ export default function LoginPopup() {
             console.error("Logout error:", error);
         }
     };
-
     return (
         <>
             {!user ? (
@@ -163,3 +162,7 @@ function GoogleIcon({ className }: { className?: string }) {
         </svg>
     );
 }
+
+
+
+
