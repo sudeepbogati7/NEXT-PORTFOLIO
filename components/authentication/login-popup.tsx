@@ -161,6 +161,3 @@ function GoogleIcon({ className }: { className?: string }) {
     );
 }
 
-
-
-
