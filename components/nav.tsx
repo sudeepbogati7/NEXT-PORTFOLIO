@@ -102,7 +102,7 @@ export default function Nav({ bgColor = "bg-gray-100" }: { bgColor?: string }) {
                 href={"/projects"}
                 className="transition-colors hover-underline-animation left w-fit hover:text-sky-500"
               >
-                Stuff I’ve Built
+                Stuffs I’ve Built
               </Link>
               <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-48 bg-gray-800 text-white text-xs rounded py-1 px-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
                 {navDescriptions["/projects"]}
@@ -117,7 +117,7 @@ export default function Nav({ bgColor = "bg-gray-100" }: { bgColor?: string }) {
                 href={"https://blogs.sudipbogati.com.np"}
                 className="transition-colors hover-underline-animation left w-fit hover:text-sky-500"
               >
-                What I’m Exploring
+                Blogs
               </Link>
               <ExternalLink size={14} />
               <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-48 bg-gray-800 text-white text-xs rounded py-1 px-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
@@ -167,10 +167,10 @@ export default function Nav({ bgColor = "bg-gray-100" }: { bgColor?: string }) {
 const menuItems = [
   { href: "/about", label: "Who am I? ", icon: <User size={20} className="" /> },
   { href: "/skills", label: "Skills", icon: <Code size={20} /> },
-  { href: "/projects", label: "Stuff I’ve Built", icon: <BookOpen size={20} /> },
+  { href: "/projects", label: "Stuffs I’ve Built", icon: <BookOpen size={20} /> },
   {
     href: "https://blogs.sudipbogati.com.np",
-    label: "What I’m Exploring",
+    label: "Blogs",
     icon: <BookOpen size={20} />,
     external: true,
   },

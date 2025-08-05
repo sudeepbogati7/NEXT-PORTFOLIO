@@ -163,7 +163,7 @@ export default function AboutPage() {
                                 </motion.h2>
 
                                 <motion.p
-                                    className="text-lg text-gray-600 leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0"
+                                    className="text-lg text-gray-600 text-justify leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0"
                                     initial={{ opacity: 0, y: 30 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ delay: 0.5, duration: 0.6 }}

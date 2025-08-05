@@ -169,7 +169,7 @@ export default function Home() {
         <div className="relative max-w-6xl z-10 mt-32 flex flex-col-reverse  h-full  lg:flex-row  mx-auto items-center justify-center w-full">
           {/* Left Content */}
           <motion.div
-            className="px-4 md:px-2 mt-4 md:mt-0 w-full md:w-4/5 mx-auto mb-2"
+            className="px-4 md:px-2 mt-4 md:mt-0 w-full md:w-4/5  mx-auto mb-2"
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
