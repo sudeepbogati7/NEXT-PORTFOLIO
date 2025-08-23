@@ -8,7 +8,7 @@ export default function WorkTimeline() {
     <div className="max-w-6xl mx-auto p-6">
       <h1 className="text-4xl text-sky-500 mt-12 font-black-ops-one font-bold text-center md:text-left">Professional Journey</h1>
       <p className="text-lg text-gray-600 dark:text-gray-300 mb-10 text-center md:text-left max-w-3xl mx-auto md:mx-0">
-        Explore my professional journey, highlighting key roles, impactful projects, and the skills I've developed along the way.
+        Explore my professional journey, highlighting key roles, impactful projects, and the skills I have developed along the way.
       </p>
 
       <div className="grid grid-cols-1 md:grid-cols-[1fr_200px] gap-8 items-start">
