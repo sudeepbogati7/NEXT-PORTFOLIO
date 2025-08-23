@@ -158,7 +158,7 @@ export default function Index(): JSX.Element {
                             </figure> */}
                             <figure className='grid place-content-center '>
                                 <Image
-                                    src='/college-images/col3.jpeg'
+                                    src='/college-images/college_building.png'
                                     alt=''
                                     width={320}
                                     height={384}

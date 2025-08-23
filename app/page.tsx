@@ -299,8 +299,7 @@ export default function Home() {
                 Sudeep Bogati
               </div>
               <div className="text-gray-700">
-                <strong className="text-green-600">Software Engineer</strong> at Green
-                Tick Nepal
+                <strong className="text-green-600">Software Engineer</strong> at <Link className='hover:underline' target='_blank'  href={'https://adex.ltd'}>Adex International</Link>
               </div>
               <div className="flex text-sm gap-1 text-gray-700">
                 <Image

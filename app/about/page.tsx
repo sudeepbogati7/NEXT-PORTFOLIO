@@ -7,6 +7,7 @@ import './about.css'
 import { SvgComponent1 } from "@/components/SvgFrame"
 import Index from "./components/introScrollHeadings"
 import WorkExperience from "./components/work-experience"
+import WorkTimeline from "./components/work-timeline-component"
 const fadeIn = {
     hidden: { opacity: 0, y: 20 },
     visible: { opacity: 1, y: 0 },
@@ -162,7 +163,7 @@ export default function AboutPage() {
                                     transition={{ delay: 0.5, duration: 0.6 }}
                                 >
                                     A Full-Stack Software Engineer passionate about solving business problems through innovative and effective
-                                    software solutions. Currently working at Green Tick Nepal Pvt. Ltd, building Cybersecurity Products and
+                                    software solutions. Currently working at <strong>Adex International</strong>, building SaaS Products and
                                     implementing DevSecOps principles.
                                 </motion.p>
                                 <motion.div
@@ -237,7 +238,7 @@ export default function AboutPage() {
                     </motion.div>
                 </div>
                 <Index />
-                <WorkExperience />
+                <WorkTimeline/>
                 {/* Volunteering Section */}
                 {/* <motion.section initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeIn}>
                     <div className="bg-gray-50 rounded-lg border border-gray-200 shadow-sm">

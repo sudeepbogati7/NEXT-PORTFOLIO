@@ -241,16 +241,18 @@ export default function Projects() {
                                                             </Link>
                                                         </Button>
                                                     )}
-                                                    <Button
-                                                        asChild
-                                                        variant="outline"
-                                                        size="sm"
-                                                        className="hover:bg-gray-100 transition-colors duration-300"
-                                                    >
-                                                        <Link href={project.githubUrl} target="_blank" className="flex items-center gap-2">
-                                                            <Github className="h-4 w-4" /> GitHub
-                                                        </Link>
-                                                    </Button>
+                                                    {project.githubUrl && (
+                                                        <Button
+                                                            asChild
+                                                            variant="outline"
+                                                            size="sm"
+                                                            className="hover:bg-gray-100 transition-colors duration-300"
+                                                        >
+                                                            <Link href={project.githubUrl} target="_blank" className="flex items-center gap-2">
+                                                                <Github className="h-4 w-4" /> GitHub
+                                                            </Link>
+                                                        </Button>
+                                                    )}
                                                 </div>
                                             </motion.div>
                                         </div>

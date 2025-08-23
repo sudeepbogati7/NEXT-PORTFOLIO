@@ -1,6 +1,60 @@
 
 // Mock data for projects
 export const projectsData = [
+
+    {
+        id: "ekarchukta",
+        title: "eKarchukta.com",
+        date: "March, 2025",
+        description:
+            "A comprehensive tax clearance portal designed to assist individual salaried, multi-salaried, high-net-worth professionals, freelancers, and digital nomads in efficiently managing and processing their tax clearance. The platform offers a user-friendly interface for seamless document submission, real-time status tracking, and expert guidance, ensuring a hassle-free tax compliance experience for diverse professional groups.",
+        technologies: [
+            { name: "typescript" },
+            { name: "next.js" },
+            { name: "tailwindCSS" },
+            { name: "django REST api" },
+        ],
+        features: [
+            {
+                title: "Multi-Profile Support",
+                description: "Caters to individual salaried, multi-salaried, high-net-worth professionals, freelancers, and digital nomads.",
+            },
+            {
+                title: "Seamless Document Submission",
+                description: "Upload and manage all required tax documents through an intuitive interface.",
+            },
+            {
+                title: "Real-Time Status Tracking",
+                description: "Track the progress of your tax clearance process in real time.",
+            },
+            {
+                title: "Expert Guidance",
+                description: "Access professional support and guidance throughout the tax clearance process.",
+            },
+            {
+                title: "Secure Data Handling",
+                description: "Ensures confidentiality and security of sensitive financial documents and information.",
+            },
+            {
+                title: "Automated Notifications",
+                description: "Receive timely updates and reminders for document submission, status changes, and deadlines.",
+            },
+            {
+                title: "Responsive Dashboard",
+                description: "Visualize your tax clearance status and history with a modern, responsive dashboard.",
+            },
+        ],
+        images: [
+            { src: "/ekarchukta/1.png", alt: "Home page" },
+            { src: "/ekarchukta/2.png", alt: "Deep Cyber Q" },
+            { src: "/ekarchukta/3.png", alt: "Deep Cyber Q" },
+            { src: "/ekarchukta/4.png", alt: "Deep Cyber Q" },
+        ],
+        liveUrl: "https://ekarchukta.com/",
+
+        bgColor: "bg-purple-100/40",
+    },
+
     {
         id: "deepCyberQ",
         title: "DeepCyberQ ",
