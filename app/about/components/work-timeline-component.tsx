@@ -24,7 +24,7 @@ export default function WorkTimeline() {
             </div>
             <div className="space-y-2">
               <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-                <h3 className="text-xl font-semibold">Associate Software Developer</h3>
+                <h3 className="text-xl font-semibold">Full Stack Developer</h3>
                 <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
                   <Calendar className="w-4 h-4 mr-1" />
                   July 2025 – Present
