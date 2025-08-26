@@ -41,7 +41,7 @@ export default function Nav({ bgColor = "bg-gray-100" }: { bgColor?: string }) {
   return (
     <>
       <nav
-        className={`fixed w-full px-3 z-50 font-russo-one  transition-all duration-300 h-20 flex items-center justify-center bg-white `}
+        className={`fixed w-full px-3 z-50 font-rowdies  transition-all duration-300 h-20 flex items-center justify-center bg-white `}
       >
         <div className="w-full  rounded px-3 max-w-6xl flex justify-between mx-auto z-50 font-medium items-center">
           <Link href={"/"} className="p-2  flex flex-row-reverse  items-center gap-2 justify-center">

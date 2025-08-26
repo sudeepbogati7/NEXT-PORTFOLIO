@@ -84,12 +84,12 @@ export default function AboutPage() {
                                 {/* Main Image Container */}
                                 <div className="relative w-80 h-80 md:w-96 md:h-96">
                                     {/* Gradient Border */}
-                                    <div className="absolute inset-0 bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600 rounded-3xl p-1">
+                                    <div className="absolute inset-0 bg-gradient-to-br from-green-400 via-green-500 to-green-600 rounded-3xl p-1">
                                         <div className="w-full h-full bg-white rounded-3xl overflow-hidden">
                                             <Image
                                                 width={400}
                                                 height={400}
-                                                src="/new_profile.png"
+                                                src="/profile.jpeg"
                                                 alt="Sudeep Bogati"
                                                 className="w-full h-full object-cover"
                                                 priority

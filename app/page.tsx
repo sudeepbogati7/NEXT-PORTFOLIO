@@ -255,13 +255,19 @@ export default function Home() {
                 focusing on making them user-friendly and reliable.
               </div>
               <motion.div
+              className='flex gap-3'
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 1.6 }}
               >
-                <Button className='mt-3 bg-sky-700 text-white transition-all duration-300 border-b-4 border-gray-600 group'>
+                <Button className='mt-3 bg-sky-100 border-x border-t text-sky-600 transition-all duration-300 border-b-4 border-sky-500 group'>
                   <Link className="flex items-center group-hover:gap-3  transition-all duration-300 gap-1" href={'about'}>
                     More about me <ArrowRight className='w-4' />
+                  </Link>
+                </Button>
+                <Button className='mt-3 text-sky-700 bg-gray-100 transition-all duration-300 border-b-4 border-t border-x border-sky-600 group'>
+                  <Link className="flex items-center group-hover:gap-3  transition-all duration-300 gap-1" href={'gallery'}>
+                    My Gallery <ArrowRight className='w-4' />
                   </Link>
                 </Button>
               </motion.div>
@@ -282,7 +288,7 @@ export default function Home() {
               transition={{ duration: 0.6, delay: 0.5 }}
             >
               <Image
-                src={'/blue_coat_pic_square.jpg'}
+                src={'/profile.jpeg'}
                 width={200}
                 height={100}
                 alt="Profile image"
