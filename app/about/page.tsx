@@ -2,12 +2,13 @@
 
 import { motion } from "framer-motion"
 import Image from "next/image"
-import { GraduationCap, Briefcase, Heart, Mail, Linkedin, Github, MapPin } from "lucide-react"
+import { GraduationCap, Briefcase, Heart, Mail, Linkedin, Github, MapPin, ArrowBigDown, ArrowDown } from "lucide-react"
 import './about.css'
 import { SvgComponent1 } from "@/components/SvgFrame"
 import Index from "./components/introScrollHeadings"
 import WorkExperience from "./components/work-experience"
 import WorkTimeline from "./components/work-timeline-component"
+import VolunteeringPortfolio from "./components/volunteering"
 const fadeIn = {
     hidden: { opacity: 0, y: 20 },
     visible: { opacity: 1, y: 0 },
@@ -193,30 +194,26 @@ export default function AboutPage() {
                                     transition={{ delay: 0.7, duration: 0.6 }}
                                 >
                                     <a
-                                        href="mailto:hello@sudipbogati.com.np"
-                                        className="group inline-flex items-center gap-2 bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white px-6 py-3 rounded-xl font-medium transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
-                                    >
-                                        <Mail className="w-4 h-4 group-hover:rotate-12 transition-transform" />
-                                        Get In Touch
-                                    </a>
+                                        href="#education"
+                                        className="group inline-flex items-center gap-2 bg-white hover:bg-gray-50 text-gray-700 px-6 py-3 rounded-xl font-medium border border-gray-200 hover:border-gray-300 transition-all duration-200 shadow-sm hover:shadow-md transform hover:-translate-y-0.5"
 
-                                    <a
-                                        href="https://linkedin.com/in/sudeep-bogati"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="group inline-flex items-center gap-2 bg-white hover:bg-gray-50 text-gray-700 px-6 py-3 rounded-xl font-medium border border-gray-200 hover:border-gray-300 transition-all duration-200 shadow-sm hover:shadow-md transform hover:-translate-y-0.5"
                                     >
-                                        <Linkedin className="w-4 h-4 group-hover:scale-110 transition-transform" />
-                                        LinkedIn
+                                        <GraduationCap className="w-4 h-4 group-hover:rotate-12 transition-transform" />
+                                        Education <ArrowDown />
                                     </a>
                                     <a
-                                        href="https://github.com/sudeepbogati7"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
+                                        href="#work-experience"
                                         className="group inline-flex items-center gap-2 bg-white hover:bg-gray-50 text-gray-700 px-6 py-3 rounded-xl font-medium border border-gray-200 hover:border-gray-300 transition-all duration-200 shadow-sm hover:shadow-md transform hover:-translate-y-0.5"
                                     >
-                                        <Github className="w-4 h-4 group-hover:rotate-12 transition-transform" />
-                                        GitHub
+                                        <Briefcase className="w-4 h-4 group-hover:scale-110 transition-transform" />
+                                        Work Experience  <ArrowDown />
+                                    </a>
+                                    <a
+                                        href="#volunteering"
+                                        className="group inline-flex items-center gap-2 bg-white hover:bg-gray-50 text-gray-700 px-6 py-3 rounded-xl font-medium border border-gray-200 hover:border-gray-300 transition-all duration-200 shadow-sm hover:shadow-md transform hover:-translate-y-0.5"
+                                    >
+                                        <Heart className="w-4 h-4 group-hover:rotate-12 transition-transform" />
+                                        Volunteering  <ArrowDown />
                                     </a>
                                 </motion.div>
                             </div>
@@ -264,6 +261,7 @@ export default function AboutPage() {
                         </div>
                     </div>
                 </motion.section> */}
+                <VolunteeringPortfolio />
             </motion.div>
         </div>
     )

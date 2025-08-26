@@ -5,7 +5,7 @@ import Image from "next/image"
 
 export default function WorkTimeline() {
   return (
-    <div className="max-w-6xl mx-auto p-6">
+    <div id="work-experience" className="max-w-6xl mx-auto p-6">
       <h1 className="text-4xl text-sky-500 mt-12 font-black-ops-one font-bold text-center md:text-left">Professional Journey</h1>
       <p className="text-lg text-gray-600 dark:text-gray-300 mb-10 text-center md:text-left max-w-3xl mx-auto md:mx-0">
         Explore my professional journey, highlighting key roles, impactful projects, and the skills I have developed along the way.

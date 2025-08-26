@@ -102,7 +102,7 @@ export default function Index(): JSX.Element {
                     </section>
                 </div>
 
-                <section className='text-white   w-full bg-slate-950  '>
+                <section id='education' className='text-white   w-full bg-slate-950  '>
                     <div className='md:grid  md:w-4/6 w-full mx-auto   md:grid-cols-2'>
                         <div className='sticky top-0 h-screen flex items-center justify-center'>
                             <div className=" group  rounded-lg shadow-sm">
