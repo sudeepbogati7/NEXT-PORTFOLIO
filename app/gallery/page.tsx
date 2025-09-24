@@ -2,10 +2,10 @@
 
 import type React from "react"
 import { useState, useEffect } from "react"
-import { X, Camera, Users, GraduationCap, Coffee, Mountain, Sparkles } from "lucide-react"
+import { X, Camera, Users, GraduationCap, Plane, Heart, Sparkles } from "lucide-react"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-
+import Image from "next/image"
 interface PhotoCategory {
   id: string
   name: string
@@ -20,45 +20,102 @@ interface PhotoCategory {
 
 const photoCategories: PhotoCategory[] = [
   {
-    id: "travel",
-    name: "Travel Adventures",
-    icon: <Mountain className="w-5 h-5" />,
+    id: "college",
+    name: "College Days",
+    icon: <GraduationCap className="w-5 h-5" />,
     photos: [
       {
-        id: "t1",
-        src: "/mountain-hiking-adventure.png",
-        alt: "Mountain hiking",
-        caption: "Conquering peaks and finding peace",
+        id: "c1",
+        src: "/gallery/college/ascol.png",
+        alt: "ASCOL Campus",
+        caption: "My college journey at ASCOL",
+      },
+       {
+        id: "c1",
+        src: "/gallery/college/sunrise.png",
+        alt: "ASCOL Campus",
+        caption: "Morning from Lainchaur",
       },
       {
-        id: "t2",
-        src: "/beach-sunset-tropical-vacation.png",
-        alt: "Beach sunset",
-        caption: "Chasing sunsets across the globe",
+        id: "c2",
+        src: "/gallery/college/footshall-time.png",
+        alt: "Football Time",
+        caption: "Sports and recreation during college",
+      },
+     
+           {
+        id: "c4",
+        src: "/gallery/college/welcome-program.png",
+        alt: "Welcome Program",
+        caption: "College welcome ceremony",
+      },
+        {
+        id: "c1",
+        src: "/gallery/college/basketball.png",
+        alt: "Basketball Time",
+        caption: "Sports and recreation during college",
       },
       {
-        id: "t3",
-        src: "/city-skyline-urban-exploration.png",
-        alt: "City exploration",
-        caption: "Urban adventures and city lights",
+        id: "c3",
+        src: "/gallery/college/gnome-asia.png",
+        alt: "GNOME Asia",
+        caption: "Tech conference participation",
+      },
+ 
+    ],
+  },
+  {
+    id: "family",
+    name: "Family Moments",
+    icon: <Heart className="w-5 h-5" />,
+    photos: [
+      {
+        id: "f2",
+        src: "/gallery/family/dad-mom.png",
+        alt: "Parents",
+        caption: "With my loving parents",
       },
       {
-        id: "t4",
-        src: "/forest-camping-nature-photography.png",
-        alt: "Forest camping",
-        caption: "Finding solitude in nature",
+        id: "f3",
+        src: "/gallery/family/dada.png",
+        alt: "Father",
+        caption: "Special moments with dad",
       },
       {
-        id: "t5",
-        src: "/mountain-hiking-adventure.png",
-        alt: "Another mountain adventure",
-        caption: "Every mountain has its own story",
+        id: "f4",
+        src: "/gallery/family/dads.png",
+        alt: "Father",
+        caption: "More precious moments with dad",
       },
       {
-        id: "t6",
-        src: "/beach-sunset-tropical-vacation.png",
-        alt: "Another beach sunset",
-        caption: "Golden hour magic",
+        id: "f5",
+        src: "/gallery/family/dashain-2023.png",
+        alt: "Dashain 2023",
+        caption: "Festival celebrations 2023",
+      },
+      {
+        id: "f6",
+        src: "/gallery/family/mom.png",
+        alt: "Mother",
+        caption: "Precious time with mom",
+      },
+      {
+        id: "f7",
+        src: "/gallery/family/sis-grandmother.png",
+        alt: "Sister & Grandmother",
+        caption: "Family generations together",
+      },
+      {
+        id: "f8",
+        src: "/gallery/family/wed.png",
+        alt: "Wedding",
+        caption: "Family wedding celebration",
+      },
+      {
+        id: "f9",
+        src: "/gallery/family/weddings.png",
+        alt: "Wedding Ceremony",
+        caption: "Beautiful wedding moments",
       },
     ],
   },
@@ -68,121 +125,156 @@ const photoCategories: PhotoCategory[] = [
     icon: <Users className="w-5 h-5" />,
     photos: [
       {
-        id: "f1",
-        src: "/friends-laughing-together-group-photo.png",
-        alt: "Friends laughing",
-        caption: "Laughter is the best medicine",
+        id: "fr1",
+        src: "/gallery/friends-and-fun/dhaapdam-hike.png",
+        alt: "Dhaapdam Hike",
+        caption: "Adventure with friends at Dhaapdam",
       },
       {
-        id: "f2",
-        src: "/birthday-party-celebration-with-friends.png",
-        alt: "Birthday celebration",
-        caption: "Celebrating life's special moments",
+        id: "fr2",
+        src: "/gallery/friends-and-fun/exam-center.png",
+        alt: "Exam Center",
+        caption: "Study sessions with friends",
       },
       {
-        id: "f3",
-        src: "/friends-playing-games-board-game-night.png",
-        alt: "Game night",
-        caption: "Competitive spirits and good times",
+        id: "fr3",
+        src: "/gallery/friends-and-fun/greentick.png",
+        alt: "Green Tick",
+        caption: "Just a lunch break",
       },
       {
-        id: "f4",
-        src: "/friends-at-concert-music-festival.png",
-        alt: "Concert with friends",
-        caption: "Music brings us together",
+        id: "fr4",
+        src: "/gallery/friends-and-fun/gtn.png",
+        alt: "Good Times",
+        caption: "Moments with office friends",
       },
       {
-        id: "f5",
-        src: "/friends-laughing-together-group-photo.png",
-        alt: "Weekend hangout",
-        caption: "Making memories with the squad",
+        id: "fr5",
+        src: "/gallery/friends-and-fun/hiking.png",
+        alt: "Hiking",
+        caption: "Hiking adventures with friends",
       },
       {
-        id: "f6",
-        src: "/birthday-party-celebration-with-friends.png",
-        alt: "Another celebration",
-        caption: "Life's too short not to celebrate",
+        id: "fr6",
+        src: "/gallery/friends-and-fun/janakpur.png",
+        alt: "Janakpur",
+        caption: "Trip to Janakpur",
+      },
+      {
+        id: "fr7",
+        src: "/gallery/friends-and-fun/okhreni-hike.png",
+        alt: "Okhreni Hike",
+        caption: "Exploring Okhreni with friends",
+      },
+      {
+        id: "fr8",
+        src: "/gallery/friends-and-fun/phulchowki-hike.png",
+        alt: "Phulchowki Hike",
+        caption: "Phulchowki hiking expedition",
       },
     ],
   },
   {
-    id: "college",
-    name: "College Days",
+    id: "high-school",
+    name: "High School Memories",
     icon: <GraduationCap className="w-5 h-5" />,
     photos: [
       {
-        id: "c1",
-        src: "/graduation-ceremony-cap-and-gown.png",
-        alt: "Graduation day",
-        caption: "The culmination of years of hard work",
+        id: "hs1",
+        src: "/gallery/high-school/end-of-hs.png",
+        alt: "End of High School",
+        caption: "High school graduation",
       },
       {
-        id: "c2",
-        src: "/computer-science-lab-coding-session.png",
-        alt: "Coding in lab",
-        caption: "Late nights debugging code",
+        id: "hs2",
+        src: "/gallery/high-school/end.png",
+        alt: "School End",
+        caption: "Final days of school",
       },
       {
-        id: "c3",
-        src: "/college-campus-library-study-group.png",
-        alt: "Study group",
-        caption: "Learning together, growing together",
+        id: "hs3",
+        src: "/gallery/high-school/high-school-friends.png",
+        alt: "High School Friends",
+        caption: "Memorable times with classmates",
       },
       {
-        id: "c4",
-        src: "/college-hackathon-team-programming.png",
-        alt: "Hackathon team",
-        caption: "Innovation through collaboration",
+        id: "hs4",
+        src: "/gallery/high-school/high-school.png",
+        alt: "High School",
+        caption: "School days memories",
       },
       {
-        id: "c5",
-        src: "/computer-science-lab-coding-session.png",
-        alt: "Another coding session",
-        caption: "Building the future, one line at a time",
+        id: "hs5",
+        src: "/gallery/high-school/hs-friends.png",
+        alt: "HS Friends",
+        caption: "Best friends from school",
       },
       {
-        id: "c6",
-        src: "/college-campus-library-study-group.png",
-        alt: "Library study time",
-        caption: "Knowledge is power",
+        id: "hs6",
+        src: "/gallery/high-school/kabilas-resort.png",
+        alt: "Kabilas Resort",
+        caption: "School trip to Kabilas Resort",
+      },
+      {
+        id: "hs7",
+        src: "/gallery/high-school/sauraha-chitwan.png",
+        alt: "Sauraha Chitwan",
+        caption: "Educational trip to Chitwan",
+      },
+      {
+        id: "hs8",
+        src: "/gallery/high-school/sungavians.png",
+        alt: "Sungavians",
+        caption: "School group activities",
       },
     ],
   },
   {
-    id: "lifestyle",
-    name: "Daily Life",
-    icon: <Coffee className="w-5 h-5" />,
+    id: "travel",
+    name: "Travel Adventures",
+    icon: <Plane className="w-5 h-5" />,
     photos: [
-      { id: "l1", src: "/morning-coffee-workspace-setup.png", alt: "Morning coffee", caption: "Fuel for productivity" },
       {
-        id: "l2",
-        src: "/home-office-coding-setup-multiple-monitors.png",
-        alt: "Home office",
-        caption: "Where the magic happens",
+        id: "t2",
+        src: "/gallery/travel-and-adventures/chisapani2.png",
+        alt: "Chisapani 2",
+        caption: "Another view of Chisapani",
       },
       {
-        id: "l3",
-        src: "/weekend-cooking-homemade-meal.png",
-        alt: "Weekend cooking",
-        caption: "Experimenting in the kitchen",
+        id: "t3",
+        src: "/gallery/travel-and-adventures/dhapdam-hike2.png",
+        alt: "Dhapdam Hike",
+        caption: "Hiking trails in Dhapdam",
       },
       {
-        id: "l4",
-        src: "/reading-book-cozy-corner.png",
-        alt: "Reading corner",
-        caption: "Expanding horizons through books",
+        id: "t4",
+        src: "/gallery/travel-and-adventures/jamacho-hike.png",
+        alt: "Jamacho Hike",
+        caption: "Adventure at Jamacho hill",
       },
       {
-        id: "l5",
-        src: "/morning-coffee-workspace-setup.png",
-        alt: "Another productive morning",
-        caption: "Starting the day right",
+        id: "t5",
+        src: "/gallery/travel-and-adventures/janakpur2.png",
+        alt: "Janakpur 2",
+        caption: "Exploring Ram Janaki Mandir, Janakpur",
       },
       {
-        id: "l6",
-        src: "/home-office-coding-setup-multiple-monitors.png",
-        alt: "Late night coding",
-        caption: "When inspiration strikes",
+        id: "t6",
+        src: "/gallery/travel-and-adventures/kakani.png",
+        alt: "Kakani",
+        caption: "Scenic beauty of Kakani",
+      },
+      {
+        id: "t7",
+        src: "/gallery/travel-and-adventures/nagarkot.png",
+        alt: "Nagarkot",
+        caption: "Evening at Nagarkot",
+      },
+      {
+        id: "t8",
+        src: "/gallery/travel-and-adventures/sundarijal.png",
+        alt: "Sundarijal",
+        caption: "Okhreni Chaur",
       },
     ],
   },
@@ -195,45 +287,8 @@ const inspirationalQuotes = [
   "Adventure awaits around every corner",
   "Friends make the journey worthwhile",
   "Learning never stops",
-  "Code, create, inspire",
+  "Cherish every moment",
 ]
-
-const sideContent = {
-  left: [
-    {
-      title: "Photography Philosophy",
-      content:
-        "Every photograph is a story waiting to be told. Through my lens, I capture not just moments, but emotions, dreams, and the essence of human connection.",
-    },
-    {
-      title: "Technical Journey",
-      content:
-        "From debugging code to capturing memories, my engineering mindset helps me see the world in unique perspectives - finding patterns in chaos and beauty in simplicity.",
-    },
-    {
-      title: "Adventure Mindset",
-      content:
-        "Life is an algorithm of experiences. Each photo represents a successful execution of curiosity, courage, and the willingness to explore beyond comfort zones.",
-    },
-  ],
-  right: [
-    {
-      title: "Memory Architecture",
-      content:
-        "Like well-structured code, memories need proper organization. This gallery serves as my personal database of experiences, indexed by emotion and tagged with joy.",
-    },
-    {
-      title: "Visual Storytelling",
-      content:
-        "Every image here represents a commit to my life's repository - moments of growth, friendship, learning, and the continuous integration of new experiences.",
-    },
-    {
-      title: "Life Documentation",
-      content:
-        "As a software engineer, I understand the importance of documentation. These photos are my life's documentation - proof of adventures lived and connections made.",
-    },
-  ],
-}
 
 function SVGFrame({
   children,
@@ -271,7 +326,15 @@ function SVGFrame({
 }
 
 function PhotoCard({ photo, index, onOpen, isLoading, setIsLoading }: any) {
-  const aspectRatios = ["aspect-square", "aspect-[4/5]", "aspect-[3/4]", "aspect-[5/4]", "aspect-[4/3]"]
+  const aspectRatios = [
+    "aspect-square",
+    "aspect-[4/5]",
+    "aspect-[3/4]",
+    "aspect-[5/4]",
+    "aspect-[4/3]",
+    "aspect-[3/2]",
+    "aspect-[2/3]",
+  ]
 
   const frameVariants = ["default", "minimal", "geometric", "gradient"] as const
 
@@ -282,18 +345,19 @@ function PhotoCard({ photo, index, onOpen, isLoading, setIsLoading }: any) {
     >
       <SVGFrame variant={frameVariants[index % 4]}>
         <div className="relative overflow-hidden rounded-lg">
-          <div className={`${aspectRatios[index % 5]} relative`}>
+          <div className={`${aspectRatios[index % 7]} relative`}>
             {isLoading && (
               <div className="absolute inset-0 bg-gradient-to-br from-sky-100 to-emerald-100 animate-pulse blur-sm" />
             )}
-            <img
+            <Image
               src={photo.src || "/placeholder.svg"}
               alt={photo.alt}
-              className={`w-full h-full object-cover transition-all duration-500 group-hover:scale-110 ${
+              className={`w-full h-full object-cover object-center transition-all duration-500 group-hover:scale-110 ${
                 isLoading ? "blur-md opacity-50" : "blur-0 opacity-100"
               }`}
               onLoad={() => setIsLoading(false)}
               onError={() => setIsLoading(false)}
+              loading="lazy"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300" />
             <div className="absolute bottom-0 left-0 right-0 p-3 text-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
@@ -345,42 +409,6 @@ export default function PersonalGallery() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-emerald-50 relative overflow-hidden">
-      <div className="fixed left-4 top-1/2 -translate-y-1/2 z-10 hidden xl:block max-w-xs">
-        <div className="space-y-6">
-          {sideContent.left.map((item, index) => (
-            <div
-              key={index}
-              className="bg-white/70 backdrop-blur-md rounded-2xl p-4 border border-sky-200/50 shadow-lg hover:shadow-xl transition-all duration-300"
-              style={{ animationDelay: `${index * 0.2}s` }}
-            >
-              <div className="flex items-center gap-2 mb-2">
-                <div className="w-2 h-2 bg-gradient-to-r from-sky-400 to-emerald-400 rounded-full"></div>
-                <h3 className="font-semibold text-sm text-gray-800">{item.title}</h3>
-              </div>
-              <p className="text-xs text-gray-600 leading-relaxed">{item.content}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="fixed right-4 top-1/2 -translate-y-1/2 z-10 hidden xl:block max-w-xs">
-        <div className="space-y-6">
-          {sideContent.right.map((item, index) => (
-            <div
-              key={index}
-              className="bg-white/70 backdrop-blur-md rounded-2xl p-4 border border-emerald-200/50 shadow-lg hover:shadow-xl transition-all duration-300"
-              style={{ animationDelay: `${(index + 3) * 0.2}s` }}
-            >
-              <div className="flex items-center gap-2 mb-2">
-                <div className="w-2 h-2 bg-gradient-to-r from-emerald-400 to-sky-400 rounded-full"></div>
-                <h3 className="font-semibold text-sm text-gray-800">{item.title}</h3>
-              </div>
-              <p className="text-xs text-gray-600 leading-relaxed">{item.content}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
       <div className="fixed top-8 left-1/2 -translate-x-1/2 z-10">
         <div className="bg-white/80 backdrop-blur-md rounded-full px-6 py-2 border border-sky-200/50 shadow-lg">
           <div className="flex items-center gap-2">
@@ -392,18 +420,18 @@ export default function PersonalGallery() {
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-6 py-16 xl:px-12">
+      <div className="max-w-7xl mx-auto px-6 py-16">
         <div className="text-center mb-16">
           <div className="flex items-center justify-center gap-4 mb-6">
             <div className="p-2 bg-gradient-to-br from-sky-400 to-emerald-400 rounded-2xl shadow-lg">
               <Camera className="w-6 h-6 text-white" />
             </div>
-            <h1 className="text-4xl font-bold font-black-ops-one bg-gradient-to-r from-sky-600 to-emerald-600 bg-clip-text text-transparent">
+            <h1 className="text-4xl font-bold bg-gradient-to-r from-sky-600 to-emerald-600 bg-clip-text text-transparent">
               Personal Gallery
             </h1>
           </div>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
-            A visual journey through life's adventures, friendships, and memorable moments
+            A visual journey through life&apos;s adventures, friendships, and memorable moments
           </p>
         </div>
 
@@ -412,15 +440,15 @@ export default function PersonalGallery() {
             <div key={category.id} className="space-y-8">
               <div className="text-center mb-12">
                 <div className="flex items-center justify-center gap-3 mb-4">
-                  <div className="p-3 bg-gradient-to-br from-sky-400 to-emerald-400 rounded-xl shadow-lg">
+                  <div className="p-3 bg-gradient-to-br from-sky-400 to-emerald-400 rounded-xl shadow-lg text-white">
                     {category.icon}
                   </div>
-                  <h2 className="text-3xl font-black-ops-one font-bold text-gray-600">{category.name}</h2>
+                  <h2 className="text-3xl font-bold text-gray-600">{category.name}</h2>
                 </div>
                 <div className="w-24 h-1 bg-gradient-to-r from-sky-400 to-emerald-400 rounded-full mx-auto"></div>
               </div>
 
-              <div className="columns-2 md:columns-3 lg:columns-4 xl:columns-5 gap-4 space-y-4">
+              <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 xl:columns-5 gap-4 space-y-4">
                 {category.photos.map((photo, index) => (
                   <div key={photo.id} className="break-inside-avoid mb-4">
                     <PhotoCard
@@ -454,7 +482,7 @@ export default function PersonalGallery() {
               <img
                 src={fullscreenPhoto.src || "/placeholder.svg"}
                 alt={fullscreenPhoto.alt}
-                className="max-w-full max-h-[80vh] object-contain rounded-2xl shadow-2xl"
+                className="max-w-full max-h-[85vh] w-auto h-auto object-contain rounded-2xl shadow-2xl"
               />
             </div>
             <div className="mt-6 text-center max-w-2xl">

@@ -8,6 +8,7 @@ interface TimelineItemProps {
   description: string
   isActive?: boolean
 }
+import Image from "next/image"
 
 function TimelineItem({ year, title, organization, description, isActive }: TimelineItemProps) {
   return (
@@ -42,7 +43,7 @@ function VolunteeringGallery() {
       {/* Image 1 - Community Service */}
       <Card className="relative overflow-hidden transform transition-all bg-white shadow-lg border-2 border-sky-100 hover:shadow-xl duration-300">
         <div className="aspect-[4/3] bg-gradient-to-br from-sky-50 to-blue-50 hover:p-0 transition-all duration-300  p-2">
-          <img
+          <Image
             src="/community/owasp1.png"
             alt="OWASP EVENT 2025"
             className="w-full h-full object-cover rounded-lg shadow-md"
@@ -58,7 +59,7 @@ function VolunteeringGallery() {
       {/* Image 3 - Open Source Collaboration */}
       <Card className="relative overflow-hidden transform transition-all bg-white shadow-lg border-2 border-sky-100 hover:shadow-xl duration-300">
         <div className="aspect-[4/3] bg-gradient-to-br from-sky-50 to-blue-50 hover:p-0 transition-all duration-300  p-2">
-          <img
+          <Image
             src="/community/gdg.png"
             alt="Open source collaboration"
             className="w-full h-full object-cover rounded-lg shadow-md"
@@ -71,7 +72,7 @@ function VolunteeringGallery() {
       {/* Image 4 - Social Entrepreneurship */}
       <Card className="relative overflow-hidden transform transition-all bg-white shadow-lg border-2 border-sky-100 hover:shadow-xl duration-300">
         <div className="aspect-[3/4] bg-gradient-to-br from-sky-50 to-blue-50 hover:p-0 transition-all duration-300  p-2">
-          <img
+          <Image
             src="/community/owasp2.png"
             alt="Social entrepreneurship judging"
             className="w-full h-full object-cover rounded-lg shadow-md"
@@ -82,7 +83,7 @@ function VolunteeringGallery() {
       </Card>
           <Card className="relative overflow-hidden transform transition-all bg-white shadow-lg border-2 border-sky-100 hover:shadow-xl duration-300">
         <div className="aspect-[3/4] bg-gradient-to-br from-sky-50 to-blue-50 hover:p-0 transition-all duration-300  p-2">
-          <img
+          <Image
             src="/community/gnome.png"
             alt="Gnome Asia Summit 2023"
             className="w-full h-full object-cover rounded-lg shadow-md"
