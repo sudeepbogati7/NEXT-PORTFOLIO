@@ -1,11 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-const techs = [
-  "React", "TypeScript", "Next.js", "Node.js", "Tailwind CSS", 
-  "PostgreSQL", "Docker", "AWS", "Git", "Framer Motion", 
-  "Python", "GraphQL", "Redis", "MongoDB"
-];
+const techs = ["React","NextJS","Django","AWS","Docker","RabbitMQ","RAG","Postgres","Redis","MongoDB","GraphQL","Tailwind","TypeScript","Python","Linux"];
 
 const TechMarquee = () => {
   return (

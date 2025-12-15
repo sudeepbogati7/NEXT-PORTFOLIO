@@ -16,9 +16,8 @@ function TimelineItem({ year, title, organization, description, isActive }: Time
       {/* Timeline line */}
       <div className="flex flex-col items-center">
         <div
-          className={`w-4 h-4 rounded-full border-4 ${
-            isActive ? "bg-sky-500 border-sky-200" : "bg-sky-400 border-sky-100"
-          } shadow-sm`}
+          className={`w-4 h-4 rounded-full border-4 ${isActive ? "bg-sky-500 border-sky-200" : "bg-sky-400 border-sky-100"
+            } shadow-sm`}
         />
         <div className="w-0.5 h-full bg-sky-200 mt-2" />
       </div>
@@ -46,51 +45,59 @@ function VolunteeringGallery() {
           <Image
             src="/community/owasp1.png"
             alt="OWASP EVENT 2025"
+            width={200}
+            height={200}
             className="w-full h-full object-cover rounded-lg shadow-md"
           />
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
-       
+
       </Card>
 
       {/* Image 2 - Tech Education */}
-  
+
 
       {/* Image 3 - Open Source Collaboration */}
       <Card className="relative overflow-hidden transform transition-all bg-white shadow-lg border-2 border-sky-100 hover:shadow-xl duration-300">
         <div className="aspect-[4/3] bg-gradient-to-br from-sky-50 to-blue-50 hover:p-0 transition-all duration-300  p-2">
           <Image
+            width={200}
+            height={200}
             src="/community/gdg.png"
             alt="Open source collaboration"
             className="w-full h-full object-cover rounded-lg shadow-md"
           />
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
-        
+
       </Card>
 
       {/* Image 4 - Social Entrepreneurship */}
       <Card className="relative overflow-hidden transform transition-all bg-white shadow-lg border-2 border-sky-100 hover:shadow-xl duration-300">
         <div className="aspect-[3/4] bg-gradient-to-br from-sky-50 to-blue-50 hover:p-0 transition-all duration-300  p-2">
           <Image
+          width={200}
+            height={200}
             src="/community/owasp2.png"
             alt="Social entrepreneurship judging"
             className="w-full h-full object-cover rounded-lg shadow-md"
           />
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
-     
+
       </Card>
-          <Card className="relative overflow-hidden transform transition-all bg-white shadow-lg border-2 border-sky-100 hover:shadow-xl duration-300">
+      <Card className="relative overflow-hidden transform transition-all bg-white shadow-lg border-2 border-sky-100 hover:shadow-xl duration-300">
         <div className="aspect-[3/4] bg-gradient-to-br from-sky-50 to-blue-50 hover:p-0 transition-all duration-300  p-2">
           <Image
+          width={200}
+            height={200}
             src="/community/gnome.png"
             alt="Gnome Asia Summit 2023"
             className="w-full h-full object-cover rounded-lg shadow-md"
           />
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
-     
+
       </Card>
     </div>
   )
@@ -116,7 +123,7 @@ export default function VolunteeringPortfolio() {
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           {/* Timeline Section */}
           <Card className=" bg-transparent border-0 p-8">
-           
+
 
             <div className="space-y-0">
               <TimelineItem
@@ -140,20 +147,20 @@ export default function VolunteeringPortfolio() {
             <div className="flex items-center gap-3 mb-6">
               <Award className="w-6 h-6 text-sky-600" />
               <h2 className="text-2xl font-bold text-gray-900"> Glimpse & Photos </h2>
-            <svg width="60" height="18" viewBox="0 0 60 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="mx-2">
+              <svg width="60" height="18" viewBox="0 0 60 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="mx-2">
                 <path
-                    d="M0,9 Q5,1 10,9 Q15,17 20,9 Q25,1 30,9 Q35,17 40,9 Q45,1 50,9 Q55,17 60,9"
-                    stroke="#38bdf8"
-                    strokeWidth="3"
-                    fill="none"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+                  d="M0,9 Q5,1 10,9 Q15,17 20,9 Q25,1 30,9 Q35,17 40,9 Q45,1 50,9 Q55,17 60,9"
+                  stroke="#38bdf8"
+                  strokeWidth="3"
+                  fill="none"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 />
-            </svg>
+              </svg>
             </div>
             <VolunteeringGallery />
 
-        
+
           </div>
         </div>
       </div>
