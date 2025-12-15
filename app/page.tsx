@@ -1,6 +1,6 @@
 'use client';
 import './globals.css';
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import Image from "next/image";
 import '@/app/theme.css';
 import Link from 'next/link';
@@ -16,6 +16,9 @@ import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 import { Link as LinkIcon } from 'lucide-react';
 import TechMarquee from '@/components/TechMarquee';
+import GitHubCalendar from '@/components/GithubCalender';
+import Loading from './Loading';
+import GitHubSection from '@/components/githubSection';
 // import DevelopmentSteps from '@/components/DevSteps';
 
 
@@ -387,6 +390,9 @@ export default function Home() {
         </div>
       </motion.main>
       <TechMarquee />
+      <Suspense fallback={<Loading />}>
+        <GitHubSection />
+      </Suspense>
     </>
   );
 }

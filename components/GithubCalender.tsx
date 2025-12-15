@@ -1,104 +1,80 @@
-'use client';
-import React, {
-  FunctionComponent,
-  useCallback,
-  useEffect,
-  useState,
-} from 'react';
-import Calendar, { type Props as ActivityCalendarProps, Skeleton,} from 'react-activity-calendar';
+import React, { useCallback, useEffect, useState } from 'react';
+import ActivityCalendar from 'react-activity-calendar';
 
-import { API_URL, DEFAULT_THEME } from './constants';
-import {
-  Activity,
-  ApiErrorResponse,
-  ApiResponse,
-  ThemeInput,
-  Year,
-} from './types';
-import { transformData } from './utils';
+const API_URL = 'https://github-contributions-api.jogruber.de/v4/';
 
-export interface Props extends Omit<ActivityCalendarProps, 'data' | 'theme'> {
+interface Activity {
+  date: string;
+  count: number;
+  level: number;
+}
+
+interface ApiResponse {
+  total: { [year: string]: number };
+  contributions: Array<Activity>;
+}
+
+interface Props {
   username: string;
-  errorMessage?: string;
-  theme?: ThemeInput;
-  throwOnError?: boolean;
-  transformData?: (data: Array<Activity>) => Array<Activity>;
-  transformTotalCount?: boolean;
-  year?: Year;
+  year?: number | 'last';
 }
 
-async function fetchCalendarData(
-  username: string,
-  year: Year,
-): Promise<ApiResponse> {
-  const response = await fetch(`${API_URL}${username}?y=${year}`);
-  const data: ApiResponse | ApiErrorResponse = await response.json();
-
-  if (!response.ok) {
-    throw Error(
-      `Fetching GitHub contribution data for "${username}" failed: ${(data as ApiErrorResponse).error}`,
-    );
-  }
-
-  return data as ApiResponse;
-}
-const GitHubCalendar: FunctionComponent<Props> = ({
-  username,
-  year = 'last',
-  labels,
-  transformData: transformFn,
-  transformTotalCount = true,
-  throwOnError = false,
-  errorMessage = `Error – Fetching GitHub contribution data for "${username}" failed.`,
-  ...props
-}) => {
+const GitHubCalendar: React.FC<Props> = ({ username, year = 'last' }) => {
   const [data, setData] = useState<ApiResponse | null>(null);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<Error | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   const fetchData = useCallback(() => {
     setLoading(true);
     setError(null);
-    fetchCalendarData(username, year)
-      .then(setData)
-      .catch(setError)
+    fetch(`${API_URL}${username}?y=${year}`)
+      .then(async (response) => {
+        if (!response.ok) throw new Error('Failed to fetch data');
+        const json = await response.json();
+        setData(json);
+      })
+      .catch(() => setError('Could not load GitHub data'))
       .finally(() => setLoading(false));
   }, [username, year]);
 
-  useEffect(fetchData, [fetchData]);
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
+
   if (error) {
-    if (throwOnError) {
-      throw error;
-    } else {
-      return <div>{errorMessage}</div>;
-    }
+    return <div className="text-red-500 text-sm">{error}</div>;
   }
 
   if (loading || !data) {
-    return <Skeleton {...props} loading />;
+    return (
+      <div className="animate-pulse flex gap-1 items-end h-32 w-full">
+        {Array.from({ length: 50 }).map((_, i) => (
+          <div
+            key={i}
+            className="w-3 bg-gray-200 rounded-sm"
+            style={{ height: `${Math.random() * 100}%` }}
+          />
+        ))}
+      </div>
+    );
   }
 
-  const theme = props.theme ?? DEFAULT_THEME;
-
-  const defaultLabels = {
-    totalCount: `{{count}} contributions in ${
-      year === 'last' ? 'the last year' : '{{year}}'
-    }`,
-  };
-
-  const totalCount =
-    year === 'last' ? data.total['lastYear'] : data.total[year];
-
   return (
-    <Calendar
-      data={transformData(data.contributions, transformFn)}
-      theme={theme}
-      labels={Object.assign({}, defaultLabels, labels)}
-      totalCount={transformFn && transformTotalCount ? undefined : totalCount}
-      {...props}
-      loading={Boolean(props.loading) || loading}
-      maxLevel={4}
-    />
+    <div className="w-full overflow-hidden">
+      <ActivityCalendar
+        data={data.contributions}
+        theme={{
+          light: ['#f0fdf4', '#bbf7d0', '#86efac', '#4ade80', '#16a34a'],
+          dark: ['#f0fdf4', '#bbf7d0', '#86efac', '#4ade80', '#16a34a'],
+        }}
+        labels={{
+          totalCount: `{{count}} contributions in the last year`,
+        }}
+        blockSize={12}
+        blockMargin={4}
+        fontSize={12}
+      />
+    </div>
   );
 };
 
