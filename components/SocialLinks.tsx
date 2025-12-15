@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function SocialLinks() {
     return (
         <>
-            <div className="flex mt-2 gap-8">
+            <div className="flex items-center w-fit mx-auto mt-2 gap-8">
                 <Link className='border-b-2 rounded-full p-1 transition-all duration-400  border-transparent hover:border-gray-500' target='_blank' href={'https://github.com/sudeepbogati7/'}><span className="[&>svg]:h-5 [&>svg]:w-5 cursor-pointer ">
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
