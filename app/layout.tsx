@@ -13,6 +13,7 @@ import { Suspense } from "react";
 import { AuthProvider } from "../contexts/AuthContext";
 import FollowCursor from "@/components/cursor";
 import SmoothFollower from "@/components/cursor";
+import Footer from "@/components/Footer";
 
 
 export default function RootLayout({
@@ -110,6 +111,7 @@ export default function RootLayout({
           <Nav />
           <main className="pt-20 pb-12">{children}</main>
         </AuthProvider>
+        <Footer />
       </body>
     </html>
   );

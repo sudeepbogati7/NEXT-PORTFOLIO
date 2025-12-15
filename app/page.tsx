@@ -15,6 +15,7 @@ import { ArrowRight, Copy, Globe, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 import { Link as LinkIcon } from 'lucide-react';
+import TechMarquee from '@/components/TechMarquee';
 // import DevelopmentSteps from '@/components/DevSteps';
 
 
@@ -151,22 +152,22 @@ export default function Home() {
   return (
     <>
       <motion.main
-        className="overflow-hidden w-full   mx-auto"
+        className="overflow-hidden  w-full   mx-auto"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5 }}
       >
-        <canvas ref={canvasRef} className="absolute w-full h-full overflow-hidden inset-0 z-0" />
+        <canvas ref={canvasRef} className="absolute  w-full h-full overflow-hidden inset-0 z-0" />
 
         {/* Background Section */}
         <div
-          className="absolute top-0 left-0 w-full min-h-screen bg-cover bg-center opacity-70"
+          className=" absolute top-0 left-0 w-full min-h-screen bg-cover bg-center opacity-70"
         >
           <div className="absolute bottom-0 left-0 w-full h-48 bg-gradient-to-t from-gray-100 to-transparent"></div>
         </div>
 
         {/* Content Section */}
-        <div className="relative max-w-6xl z-10 mt-32 flex flex-col-reverse  h-full  lg:flex-row  mx-auto items-center justify-center w-full">
+        <div className="md:pb-20 relative max-w-6xl z-10 mt-32 flex flex-col-reverse  h-full  lg:flex-row  mx-auto items-start justify-center w-full">
           {/* Left Content */}
           <motion.div
             className="px-4 md:px-2 mt-4 md:mt-0 w-full md:w-4/5  mx-auto mb-2"
@@ -193,48 +194,39 @@ export default function Home() {
 
             {/* Terminal */}
             <motion.div
-              className="bg-gray-900 text-white px-4 py-6 w-full shadow-lg rounded-md font-mono mt-4 max-w-2xl"
+              className="bg-gray-900 text-white px-6 py-6 w-full shadow-2xl rounded-xl font-mono mt-6 border border-gray-700 max-w-2xl"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.6 }}
             >
-              {/* Terminal Header */}
               <div className="flex items-center mb-4">
                 <div className="flex gap-2">
-                  <span className="w-3 h-3 bg-red-500 rounded-full"></span>
-                  <span className="w-3 h-3 bg-yellow-500 rounded-full"></span>
-                  <span className="w-3 h-3 bg-green-500 rounded-full"></span>
+                  <span className="w-3 h-3 bg-red-500 rounded-full hover:bg-red-400 transition-colors"></span>
+                  <span className="w-3 h-3 bg-yellow-500 rounded-full hover:bg-yellow-400 transition-colors"></span>
+                  <span className="w-3 h-3 bg-green-500 rounded-full hover:bg-green-400 transition-colors"></span>
                 </div>
               </div>
 
-              {/* Terminal Content */}
-              <div className="flex flex-col font-medium">
-                I am a programmer who loves
-                <motion.div
-                  className="flex gap-1 w-fit text-green-800 mt-3 px-2 font-semibold rounded-xl text-xl bg-gradient-to-r from-blue-300 to-green-200"
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: 0.8 }}
-                >
-                  <Image src="/learn.svg" width={25} height={20} alt="learning" />
-                  learning
-                </motion.div>
-                <motion.div
-                  className="flex gap-1 w-fit mt-2 text-blue-800 px-3 font-semibold rounded-xl text-xl bg-gradient-to-l from-indigo-200 to-blue-300"
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: 1 }}
-                >
-                  <Image src="/terminal.svg" width={25} height={20} alt="building" />
-                  building new things
-                </motion.div>
+              <div className="flex flex-col font-medium text-lg leading-relaxed">
+                <span className="text-gray-400">{'// I am a programmer who loves'}</span>
+                <div className="flex flex-wrap gap-2 mt-2">
+                  <motion.div
+                    className="flex items-center gap-2 text-green-800 px-3 py-1 font-bold rounded-lg text-base bg-gradient-to-r from-blue-200 to-green-200"
+                    whileHover={{ scale: 1.05 }}
+                  >
+                    <span>📚</span> learning
+                  </motion.div>
+                  <motion.div
+                    className="flex items-center gap-2 text-blue-800 px-3 py-1 font-bold rounded-lg text-base bg-gradient-to-l from-indigo-200 to-blue-300"
+                    whileHover={{ scale: 1.05 }}
+                  >
+                    <span>🛠️</span> building
+                  </motion.div>
+                </div>
                 <motion.span
-                  className="inline-flex bg-gradient-to-r from-yellow-300 to-red-300 px-3 text-xl rounded-xl mt-2 text-yellow-800 items-center w-fit gap-1 font-semibold"
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: 1.2 }}
+                  className="inline-flex bg-gradient-to-r from-yellow-100 to-red-100 px-3 py-1 text-base rounded-lg mt-3 text-yellow-800 items-center w-fit gap-1 font-semibold border border-yellow-200"
                 >
-                  and turning ideas into reality.
+                  🚀 turning ideas into reality.
                 </motion.span>
               </div>
             </motion.div>
@@ -255,7 +247,7 @@ export default function Home() {
                 focusing on making them user-friendly and reliable.
               </div>
               <motion.div
-              className='flex gap-3'
+                className='flex gap-3'
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 1.6 }}
@@ -305,7 +297,7 @@ export default function Home() {
                 Sudeep Bogati
               </div>
               <div className="text-gray-700">
-                <strong className="text-green-600">Software Engineer</strong> at <Link className='hover:underline' target='_blank'  href={'https://adex.ltd'}>Adex International</Link>
+                <strong className="text-green-600">Software Engineer</strong> at <Link className='hover:underline' target='_blank' href={'https://adex.ltd'}>Adex International</Link>
               </div>
               <div className="flex text-sm gap-1 text-gray-700">
                 <Image
@@ -391,10 +383,10 @@ export default function Home() {
               </div>
             </motion.div>
 
-
           </motion.div>
         </div>
       </motion.main>
+      <TechMarquee />
     </>
   );
 }
