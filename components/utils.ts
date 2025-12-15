@@ -2,7 +2,7 @@ import { Props } from './GithubCalender';
 import { Activity } from './types';
 export const transformData = (
   data: Array<Activity>,
-  transformFn?: Props['transformData'],
+  transformFn?: any,
 ): Array<Activity> => {
   if (typeof transformFn !== 'function') {
     return data;

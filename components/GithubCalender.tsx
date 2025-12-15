@@ -14,7 +14,7 @@ interface ApiResponse {
   contributions: Array<Activity>;
 }
 
-interface Props {
+export interface Props {
   username: string;
   year?: number | 'last';
 }
