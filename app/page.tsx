@@ -272,119 +272,151 @@ export default function Home() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 0.3 }}
           >
-            <div className=" bg-gradient-to-b md:bg-gradient-to-br from-white via-sky-50 to-slate-50 rounded-2xl p-8 w-full transition-shadow duration-300">
-              <motion.div
-                className="shadow-lg shadow-blue-500/20 rounded-full border-4 border-sky-700 w-fit mx-auto object-cover bg-black overflow-hidden"
-                initial={{ scale: 0.8, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.5 }}
-              >
-                <Image src={"/profile.jpeg"} width={200} height={100} alt="Profile image" />
-              </motion.div>
 
-              <motion.div
-                className="flex flex-col w-full items-center mt-4"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.7 }}
-              >
-                <div className="mt-2 font-extrabold font-black-ops-one text-2xl tracking-wide text-gray-800">
-                  Sudeep Bogati
-                </div>
-                <div className="text-gray-600 text-center mt-1">
-                  <strong className="text-green-600">Software Engineer</strong> at{" "}
-                  <Link
-                    className="hover:underline hover:text-sky-600 transition-colors"
-                    target="_blank"
-                    href={"https://adex.ltd"}
-                  >
-                    Adex International
-                  </Link>
-                </div>
-                <div className="flex text-sm gap-1 text-gray-600 mt-2 items-center">
-                  <Image src={"/location.svg"} width={16} height={20} alt="Location-svg" />
-                  Kathmandu, Nepal 🇳🇵
-                </div>
-              </motion.div>
+            <div className="relative w-full">
 
-              <div className="w-full h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent my-6" />
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.9 }}
-              >
-                <SocialLinks />
-              </motion.div>
-
-              <motion.div
-                className="mt-6 flex flex-col w-full gap-3"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 1.1 }}
-              >
+              {/* Rotating gradient border */}
+              <div className="absolute inset-0 rounded-2xl overflow-hidden">
                 <motion.div
-                  className="bg-gradient-to-r from-slate-50 to-slate-100 p-2 rounded-xl border border-slate-200/60 hover:border-slate-300/80 transition-all duration-300"
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: 1.3 }}
+                  className="absolute inset-[-4px] rounded-2xl"
+                  style={{
+                    background: `conic-gradient(from 0deg, 
+                  transparent 0deg 60deg,
+                  rgba(56, 189, 248, 0.3) 120deg,
+                  rgba(14, 165, 233, 0.8) 180deg,
+                  rgba(56, 189, 248, 0.3) 240deg,
+                  transparent 300deg 360deg)`,
+                    filter: "blur(8px)",
+                  }}
+                  animate={{
+                    rotate: 360,
+                  }}
+                  transition={{
+                    duration: 4,
+                    repeat: Number.POSITIVE_INFINITY,
+                    ease: "linear",
+                  }}
+                />
+              </div>
+
+              {/* iner glow */}
+              <div className="absolute inset-[2px] rounded-2xl bg-white/80 backdrop-blur-sm" />
+
+              <div className="relative bg-gradient-to-b md:bg-gradient-to-br from-white via-sky-50 to-slate-50 rounded-2xl p-8 w-full transition-shadow duration-300">
+                {/* </CHANGE> */}
+                <motion.div
+                  className="shadow-lg shadow-blue-500/20 rounded-full border-4 border-sky-700 w-fit mx-auto object-cover bg-black overflow-hidden"
+                  initial={{ scale: 0.8, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ duration: 0.6, delay: 0.5 }}
                 >
-                  <div className="text-gray-500 text-xs font-medium mb-2 flex items-center gap-1">
-                    <Shield className="w-3 h-3" />
-                    Find me on Dark Web {`;)`}
+                  <Image src={"/profile.jpeg"} width={200} height={100} alt="Profile image" />
+                </motion.div>
+
+                <motion.div
+                  className="flex flex-col w-full items-center mt-4"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.7 }}
+                >
+                  <div className="mt-2 font-extrabold font-black-ops-one text-2xl tracking-wide text-gray-800">
+                    Sudeep Bogati
                   </div>
-                  <div className="flex items-center justify-between  ">
+                  <div className="text-gray-600 text-center mt-1">
+                    <strong className="text-green-600">Software Engineer</strong> at{" "}
                     <Link
-                      href={`http://${darkWebLink}`}
-                      className="flex items-center gap-2 text-gray-700 hover:text-sky-600 transition-colors group flex-1 min-w-0"
+                      className="hover:underline hover:text-sky-600 transition-colors"
+                      target="_blank"
+                      href={"https://adex.ltd"}
                     >
-                      <LinkIcon className="w-4 h-4 flex-shrink-0 group-hover:text-sky-600 transition-colors" />
-                      <span className="group-hover:text-sky-600 transition-colors text-sm font-mono truncate">
-                        {displayedLink}
+                      Adex International
+                    </Link>
+                  </div>
+                  <div className="flex text-sm gap-1 text-gray-600 mt-2 items-center">
+                    <Image src={"/location.svg"} width={16} height={20} alt="Location-svg" />
+                    Kathmandu, Nepal 🇳🇵
+                  </div>
+                </motion.div>
+
+                <div className="w-full h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent my-6" />
+
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.9 }}
+                >
+                  <SocialLinks />
+                </motion.div>
+
+                <motion.div
+                  className="mt-6 flex flex-col w-full gap-3"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 1.1 }}
+                >
+                  <motion.div
+                    className="bg-gradient-to-r from-slate-50 to-slate-100 p-2 rounded-xl border border-slate-200/60 hover:border-slate-300/80 transition-all duration-300"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.5, delay: 1.3 }}
+                  >
+                    <div className="text-gray-500 text-xs font-medium mb-2 flex items-center gap-1">
+                      <Shield className="w-3 h-3" />
+                      Find me on Dark Web {`;)`}
+                    </div>
+                    <div className="flex items-center justify-between  ">
+                      <Link
+                        href={`http://${darkWebLink}`}
+                        className="flex items-center gap-2 text-gray-700 hover:text-sky-600 transition-colors group flex-1 min-w-0"
+                      >
+                        <LinkIcon className="w-4 h-4 flex-shrink-0 group-hover:text-sky-600 transition-colors" />
+                        <span className="group-hover:text-sky-600 transition-colors text-sm font-mono truncate">
+                          {displayedLink}
+                        </span>
+                      </Link>
+                      <button
+                        onClick={handleCopy}
+                        className="p-2 rounded-lg hover:bg-white transition-all duration-200 relative flex-shrink-0"
+                        aria-label="Copy dark web link"
+                      >
+                        <Copy className="w-4 h-4 text-gray-600 hover:text-sky-600 transition-colors" />
+                        {copied && (
+                          <motion.span
+                            initial={{ opacity: 0, y: -10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            className="absolute top-[-2.5rem] left-1/2 transform -translate-x-1/2 bg-gray-800 text-white text-xs px-2 py-1 rounded whitespace-nowrap"
+                          >
+                            Copied!
+                          </motion.span>
+                        )}
+                      </button>
+                    </div>
+                  </motion.div>
+
+                  <motion.div
+                    className="bg-gradient-to-r from-blue-50 to-cyan-50 p-2 rounded-xl border border-blue-200/60 hover:border-blue-300/80 transition-all duration-300"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.5, delay: 1.5 }}
+                  >
+                    <div className="text-gray-500 text-xs font-medium mb-2 flex items-center gap-1">
+                      <Globe className="w-3 h-3" />
+                      Personal Website
+                    </div>
+                    <Link
+                      href="https://sudeep.is-a.dev"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 text-gray-700 hover:text-sky-600 transition-colors group"
+                    >
+                      <Globe className="w-4 h-4 group-hover:text-sky-600 transition-colors flex-shrink-0" />
+                      <span className="group-hover:text-sky-600 transition-colors font-mono text-sm">
+                        sudeep.is-a.dev
                       </span>
                     </Link>
-                    <button
-                      onClick={handleCopy}
-                      className="p-2 rounded-lg hover:bg-white transition-all duration-200 relative flex-shrink-0"
-                      aria-label="Copy dark web link"
-                    >
-                      <Copy className="w-4 h-4 text-gray-600 hover:text-sky-600 transition-colors" />
-                      {copied && (
-                        <motion.span
-                          initial={{ opacity: 0, y: -10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          className="absolute top-[-2.5rem] left-1/2 transform -translate-x-1/2 bg-gray-800 text-white text-xs px-2 py-1 rounded whitespace-nowrap"
-                        >
-                          Copied!
-                        </motion.span>
-                      )}
-                    </button>
-                  </div>
+                  </motion.div>
                 </motion.div>
-
-                <motion.div
-                  className="bg-gradient-to-r from-blue-50 to-cyan-50 p-2 rounded-xl border border-blue-200/60 hover:border-blue-300/80 transition-all duration-300"
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: 1.5 }}
-                >
-                  <div className="text-gray-500 text-xs font-medium mb-2 flex items-center gap-1">
-                    <Globe className="w-3 h-3" />
-                    Personal Website
-                  </div>
-                  <Link
-                    href="https://sudeep.is-a.dev"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-gray-700 hover:text-sky-600 transition-colors group"
-                  >
-                    <Globe className="w-4 h-4 group-hover:text-sky-600 transition-colors flex-shrink-0" />
-                    <span className="group-hover:text-sky-600 transition-colors font-mono text-sm">
-                      sudeep.is-a.dev
-                    </span>
-                  </Link>
-                </motion.div>
-              </motion.div>
+              </div>
             </div>
           </motion.div>
         </div>
