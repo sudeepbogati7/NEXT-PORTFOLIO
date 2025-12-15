@@ -41,7 +41,7 @@ export default function Nav({ bgColor = "bg-gray-100" }: { bgColor?: string }) {
   return (
     <>
       <nav
-        className={`fixed w-full px-3 z-50 font-rowdies  transition-all duration-300 h-20 flex items-center justify-center bg-white `}
+        className={`fixed w-full px-3 z-50  transition-all duration-300 h-20 flex items-center justify-center bg-white `}
       >
         <div className="w-full  rounded px-3 max-w-6xl flex justify-between mx-auto z-50 font-medium items-center">
           <Link href={"/"} className="p-2  flex flex-row-reverse  items-center gap-2 justify-center">
@@ -49,12 +49,12 @@ export default function Nav({ bgColor = "bg-gray-100" }: { bgColor?: string }) {
               <div className="font-russo-one text-sky-700">Sudeep Bogati</div>
               <div className="text-xs relative flex items-center text-gray-500">
                 <span className="w-2 h-2 rounded-full absolute bg-green-500"></span>
-                <span className="absolute left-3 font-normal font- w-full">available for gigs</span>
+                <span className="absolute left-3 font-normal  w-full">available for gigs</span>
               </div>
             </div>
             <Image src={"/profile.jpg"} className="rounded-full" width={40} height={40} alt="logo" />
           </Link>
-          <div className="md:flex items-end   md:items-center gap-6  rounded py-2 transition-all duration-200 w-fit absolute lg:static right-5 ease-in-out">
+          <div className="md:flex items-end font-extrabold  md:items-center gap-6  rounded py-2 transition-all duration-200 w-fit absolute lg:static right-5 ease-in-out">
             <button
               onClick={() => setSidebarVisible(true)}
               className=" usm:block lg:hidden   px-2 z-50"
@@ -143,7 +143,7 @@ export default function Nav({ bgColor = "bg-gray-100" }: { bgColor?: string }) {
             </div>
           </div>
 
-          <div className="flex gap-2 items-center justify-center">
+          <div className="flex gap-2  font-extrabold items-center justify-center">
             <div className="usm:hidden bg-green-100 rounded py-1 px-4 text-green-800 border-none hover:text-white hover:bg-green-700 flex items-center justify-center lg:block relative group">
               <Link href={"/contact"} className="flex items-center gap-1">
                 <Phone className="hover:text-white" size={18} /> Get in touch
