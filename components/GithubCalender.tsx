@@ -52,7 +52,7 @@ const GitHubCalendar: React.FC<Props> = ({ username, year = 'last' }) => {
           <div
             key={i}
             className="w-3 bg-gray-200 rounded-sm"
-            style={{ height: `${Math.random() * 100}%` }}
+            style={{ height: `${30 + Math.round(Math.abs(Math.sin(i * 1.7)) * 70)}%` }}
           />
         ))}
       </div>
