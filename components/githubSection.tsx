@@ -72,7 +72,7 @@ const GitHubSection = () => {
               <>
                 <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
                   <img
-                    src={profile.avatar_url || "/placeholder.svg"}
+                    src={profile.avatar_url || "/newprofilepicture.jpeg"}
                     alt={profile.name}
                     className="w-12 h-12 sm:w-16 sm:h-16 rounded-full border-2 border-gray-100"
                   />

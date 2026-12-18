@@ -5,6 +5,7 @@ import "./globals.css";
 import { useEffect, useState } from "react";
 import Nav from "@/components/nav";
 import Head from "next/head";
+import Script from "next/script";
 import AOS from 'aos';
 import { Toaster } from "@/components/ui/toaster";
 import Loading from "./Loading";
@@ -52,9 +53,6 @@ export default function RootLayout({
         <meta name="description" content="Hello, this is Sudeep Bogati, a passionate Software Engineer from Nepal. Explore my projects and skills in Full Stack Software Development." />
         <meta name="keywords" content="Sudip Bogati, Sudeep Bogati, Sudeep Bogati Software Engineer, ASCOL, software engineer, software engineer from nepal, software developer, software developer from nepal, talented software developer from nepal, IT, software, engineer, nepal, nepali in IT, developer, engineer, adex,adexint, best software developer in nepal, nepal, software engineer in kathmandu, software developer, digitalize business, sudeep, bogati, sudip, bogati, boy, greentick, sudeepbogati, sudipbogati, Software Engineer, portfolio, skills, web developer, projects" />
         <link rel="canonical" href="https://sudipbogati.com.np" />
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5570809106422894" crossOrigin="anonymous"></script>
-        <script defer src="https://cloud.umami.is/script.js" data-website-id="e1b474a2-bdcd-4552-9eab-89f9f8a3fea6"></script>
-        <script defer src="https://analytics.sudipbogati.com.np/script.js" data-website-id="bc85fa94-16c1-421b-8800-08fda1b69b7f"></script>
         <meta property="og:title" content="Sudeep Bogati - Software Engineer" />
         <meta property="og:description" content="Hello, this is Sudeep Bogati, a passionate Software Engineer from Nepal. Explore my projects and skills in Full Stack Software Development." />
         <meta property="og:url" content="https://sudipbogati.com.np" />
@@ -64,8 +62,9 @@ export default function RootLayout({
         <meta name="twitter:title" content="Sudeep Bogati - Software Engineer" />
         <meta name="twitter:description" content="Hello, this is Sudeep Bogati, a passionate Software Engineer from Nepal. Explore my projects and skills in Full Stack Software Development." />
         <meta name="twitter:image" content="/profile.jpg" />
-        <script type="application/ld+json">
-          {`
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: `
           {
             "@context": "https://schema.org",
             "@type": "Person",
@@ -101,8 +100,8 @@ export default function RootLayout({
               "@id": "https://sudipbogati.com.np/contact"
             }
           }
-          `}
-        </script>
+          ` }}
+        />
       </head>
       <body className={`bg-gray-50 font-fraunces`}>
         <FollowCursor />
@@ -112,6 +111,10 @@ export default function RootLayout({
           <main className="pt-20 pb-12">{children}</main>
         </AuthProvider>
         <Footer />
+              {/* Loaded with next/script: raw <script defer> tags in <head> break hydration */}
+        <Script src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5570809106422894" crossOrigin="anonymous" strategy="afterInteractive" />
+        <Script src="https://cloud.umami.is/script.js" data-website-id="e1b474a2-bdcd-4552-9eab-89f9f8a3fea6" strategy="afterInteractive" />
+        <Script src="https://analytics.sudipbogati.com.np/script.js" data-website-id="bc85fa94-16c1-421b-8800-08fda1b69b7f" strategy="afterInteractive" />
       </body>
     </html>
   );

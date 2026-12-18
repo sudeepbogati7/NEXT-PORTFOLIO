@@ -52,7 +52,7 @@ export default function Nav({ bgColor = "bg-gray-100" }: { bgColor?: string }) {
                 <span className="absolute left-3 font-normal  w-full">available for gigs</span>
               </div>
             </div>
-            <Image src={"/profile.jpg"} className="rounded-full" width={40} height={40} alt="logo" />
+            <Image src={"/newprofilepicture.jpeg"} className="rounded-full object-cover" width={40} height={40} alt="Sudeep Bogati" />
           </Link>
           <div className="md:flex items-end font-extrabold  md:items-center gap-6  rounded py-2 transition-all duration-200 w-fit absolute lg:static right-5 ease-in-out">
             <button

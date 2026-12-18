@@ -2,7 +2,11 @@
 
 import { motion } from "framer-motion"
 import Image from "next/image"
-import { GraduationCap, Briefcase, Heart, Mail, Linkedin, Github, MapPin, ArrowBigDown, ArrowDown } from "lucide-react"
+import Link from "next/link"
+import { PageHeader } from "@/components/site/PageHeader"
+import CountUp from "@/components/reactbits/CountUp"
+import Magnet from "@/components/reactbits/Magnet"
+import { GraduationCap, Briefcase, Heart, MapPin, ArrowRight } from "lucide-react"
 import './about.css'
 import { SvgComponent1 } from "@/components/SvgFrame"
 import Index from "./components/introScrollHeadings"
@@ -50,6 +54,17 @@ const TimelineItem = ({
         )}
     </motion.div>
 )
+const stats = [
+    { value: 1, suffix: "+", label: "Years of experience" },
+    { value: 10, suffix: "+", label: "Projects completed" },
+]
+
+const jumpLinks = [
+    { href: "#work-experience", label: "Experience", icon: Briefcase },
+    { href: "#education", label: "Education", icon: GraduationCap },
+    { href: "#volunteering", label: "Volunteering", icon: Heart },
+]
+
 export default function AboutPage() {
     return (
         <div className=" mx-auto w-full py-12">
@@ -60,165 +75,98 @@ export default function AboutPage() {
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.5 }}
             >
-                <div className="  relative overflow-hidden">
-                    {/* Background Decorative Elements */}
-                    <div className="absolute inset-0 overflow-hidden">
-                        <div className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-sky-200/30 to-blue-300/20 rounded-full blur-3xl"></div>
-                        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-gradient-to-tr from-purple-200/30 to-pink-300/20 rounded-full blur-3xl"></div>
-                        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-r from-cyan-200/10 to-blue-200/10 rounded-full blur-3xl"></div>
-                    </div>
-
-                    <div className="relative z-10  mx-auto px-6 py-20">
-                        <div className="max-w-6xl px-4 mx-auto flex flex-col lg:flex-row items-center gap-12">
-                            {/* Image Section */}
-                            <motion.div
-                                className="relative flex-shrink-0"
-                                initial={{ opacity: 0, scale: 0.8 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                transition={{ duration: 0.6, ease: "easeOut" }}
+                {/* Hero (redesigned); everything below it is the original page */}
+                <div className="relative mx-auto max-w-6xl overflow-x-clip px-5 pb-12 pt-16 md:pt-20">
+                {/* Intro */}
+                    <section className="grid items-center gap-12 lg:grid-cols-[1.3fr_1fr]">
+                        <div>
+                            <PageHeader
+                                align="left"
+                                eyebrow="About me"
+                                title="Sudeep Bogati"
+                                description={
+                                    <>
+                                        <p className="font-semibold text-blue-700">Full Stack Software Engineer</p>
+                                        <p className="mt-3">
+                                            I&apos;m a Full Stack Software Engineer passionate about solving business problems through
+                                            innovative and effective software solutions. I currently work at{" "}
+                                            <Link
+                                                href="https://adex.ltd"
+                                                target="_blank"
+                                                className="font-semibold text-gray-900 underline-offset-4 hover:underline"
+                                            >
+                                                Adex International
+                                            </Link>
+                                            , building SaaS products and implementing DevSecOps principles.
+                                        </p>
+                                    </>
+                                }
                             >
-                                {/* Decorative Background Elements */}
-                                <div className="absolute inset-0 bg-gradient-to-br from-sky-400/20 to-blue-600/20 rounded-3xl transform rotate-6 scale-105"></div>
-                                <div className="absolute inset-0 bg-gradient-to-tl from-indigo-400/15 to-sky-500/15 rounded-3xl transform -rotate-3 scale-110"></div>
-
-                                {/* Main Image Container */}
-                                <div className="relative w-80 h-80 md:w-96 md:h-96">
-                                    {/* Gradient Border */}
-                                    <div className="absolute inset-0 bg-gradient-to-br from-green-400 via-green-500 to-green-600 rounded-3xl p-1">
-                                        <div className="w-full h-full bg-white rounded-3xl overflow-hidden">
-                                            <Image
-                                                width={400}
-                                                height={400}
-                                                src="/profile.jpeg"
-                                                alt="Sudeep Bogati"
-                                                className="w-full h-full object-cover"
-                                                priority
-                                            />
-                                        </div>
+                                {jumpLinks.map(({ href, label, icon: Icon }, i) =>
+                                    i === 0 ? (
+                                        <Magnet key={href} padding={50} magnetStrength={4}>
+                                            <a
+                                                href={href}
+                                                className="group inline-flex items-center gap-2 rounded-full bg-gray-900 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-gray-900/20 transition hover:bg-blue-700"
+                                            >
+                                                <Icon className="h-4 w-4" /> {label}
+                                                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                                            </a>
+                                        </Magnet>
+                                    ) : (
+                                        <a
+                                            key={href}
+                                            href={href}
+                                            className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white/80 px-5 py-2.5 text-sm font-semibold text-gray-900 backdrop-blur transition hover:border-gray-900"
+                                        >
+                                            <Icon className="h-4 w-4" /> {label}
+                                        </a>
+                                    )
+                                )}
+                            </PageHeader>
+    
+                            <motion.dl
+                                initial={{ opacity: 0, y: 12 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.5, delay: 0.5 }}
+                                className="-mt-6 grid max-w-sm grid-cols-2 gap-6 border-t border-gray-200 pt-6"
+                            >
+                                {stats.map((s) => (
+                                    <div key={s.label} className="flex flex-col gap-1">
+                                        <dt className="order-2 text-xs font-medium uppercase tracking-wide text-gray-500">{s.label}</dt>
+                                        <dd className="order-1 font-sans text-3xl font-bold tabular-nums text-gray-900 md:text-4xl">
+                                            <CountUp to={s.value} duration={1.4} suffix={s.suffix} />
+                                        </dd>
                                     </div>
-
-                                    {/* Floating Elements */}
-                                    <motion.div
-                                        className="absolute -top-4 -right-4 w-8 h-8 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full shadow-lg"
-                                        animate={{ y: [-10, 10, -10] }}
-                                        transition={{ duration: 3, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
-                                    ></motion.div>
-                                    <motion.div
-                                        className="absolute -bottom-6 -left-6 w-6 h-6 bg-gradient-to-br from-sky-400 to-sky-700 rounded-full shadow-lg"
-                                        animate={{ y: [10, -10, 10] }}
-                                        transition={{ duration: 4, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
-                                    ></motion.div>
-                                    <motion.div
-                                        className="absolute top-1/2 -right-8 w-4 h-4 bg-gradient-to-br from-pink-400 to-rose-500 rounded-full shadow-lg"
-                                        animate={{ x: [-5, 5, -5] }}
-                                        transition={{ duration: 2.5, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
-                                    ></motion.div>
-                                </div>
-
-                                {/* Status Badge */}
-                                <motion.div
-                                    className="absolute -bottom-4 left-1/2 transform -translate-x-1/2 bg-white/90 backdrop-blur-sm border border-gray-200 rounded-full px-4 py-2 shadow-lg"
-                                    initial={{ opacity: 0, y: 20 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: 0.8 }}
-                                >
-                                    <div className="flex items-center gap-2">
-                                        <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                                        <span className="text-sm font-medium text-gray-700">Available for gigs</span>
-                                    </div>
-                                </motion.div>
-                            </motion.div>
-                            <div className="w-full flex-1 text-center lg:text-left max-w-4xl">
-                                <motion.div
-                                    initial={{ opacity: 0, y: 30 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: 0.2, duration: 0.6 }}
-                                >
-                                    <div className="inline-flex items-center gap-2 bg-sky-100 text-sky-800 px-4 py-2 rounded-full text-sm font-medium mb-6">
-                                        <MapPin className="w-4 h-4" />
-                                        Nepal
-                                    </div>
-                                </motion.div>
-                                <motion.h1
-                                    className=" font-black-ops-one text-2xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-br from-sky-600   to-gray-900 bg-clip-text text-transparent py-3"
-                                    initial={{ opacity: 0, y: 30 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: 0.3, duration: 0.6 }}
-                                >
-                                    Sudeep Bogati
-                                </motion.h1>
-
-                                <motion.h2
-                                    className="text-lg md:text-xl text-sky-700 font-semibold mb-6"
-                                    initial={{ opacity: 0, y: 30 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: 0.4, duration: 0.6 }}
-                                >
-                                    Full Stack Software Engineer
-                                </motion.h2>
-
-                                <motion.p
-                                    className="text-lg text-gray-600 text-justify leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0"
-                                    initial={{ opacity: 0, y: 30 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: 0.5, duration: 0.6 }}
-                                >
-                                    A Full-Stack Software Engineer passionate about solving business problems through innovative and effective
-                                    software solutions. Currently working at <strong>Adex International</strong>, building SaaS Products and
-                                    implementing DevSecOps principles.
-                                </motion.p>
-                                <motion.div
-                                    className="flex flex-wrap gap-6 justify-center lg:justify-start mb-8"
-                                    initial={{ opacity: 0, y: 30 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: 0.6, duration: 0.6 }}
-                                >
-                                    <div className="text-center">
-                                        <div className="text-2xl font-bold text-gray-900">1+</div>
-                                        <div className="text-sm text-gray-600">Years Experience</div>
-                                    </div>
-                                    <div className="text-center">
-                                        <div className="text-2xl font-bold text-gray-900">10+</div>
-                                        <div className="text-sm text-gray-600">Projects Completed</div>
-                                    </div>
-                                    {/* <div className="text-center">
-                                        <div className="text-2xl font-bold text-gray-900"></div>
-                                        <div className="text-sm text-gray-600">Companies Worked With</div>
-                                    </div> */}
-                                </motion.div>
-                                {/* Action Buttons */}
-                                <motion.div
-                                    className="flex flex-wrap gap-4 justify-center lg:justify-start"
-                                    initial={{ opacity: 0, y: 30 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: 0.7, duration: 0.6 }}
-                                >
-                                    <a
-                                        href="#education"
-                                        className="group inline-flex items-center gap-2 bg-white hover:bg-gray-50 text-gray-700 px-6 py-3 rounded-xl font-medium border border-gray-200 hover:border-gray-300 transition-all duration-200 shadow-sm hover:shadow-md transform hover:-translate-y-0.5"
-
-                                    >
-                                        <GraduationCap className="w-4 h-4 group-hover:rotate-12 transition-transform" />
-                                        Education <ArrowDown />
-                                    </a>
-                                    <a
-                                        href="#work-experience"
-                                        className="group inline-flex items-center gap-2 bg-white hover:bg-gray-50 text-gray-700 px-6 py-3 rounded-xl font-medium border border-gray-200 hover:border-gray-300 transition-all duration-200 shadow-sm hover:shadow-md transform hover:-translate-y-0.5"
-                                    >
-                                        <Briefcase className="w-4 h-4 group-hover:scale-110 transition-transform" />
-                                        Work Experience  <ArrowDown />
-                                    </a>
-                                    <a
-                                        href="#volunteering"
-                                        className="group inline-flex items-center gap-2 bg-white hover:bg-gray-50 text-gray-700 px-6 py-3 rounded-xl font-medium border border-gray-200 hover:border-gray-300 transition-all duration-200 shadow-sm hover:shadow-md transform hover:-translate-y-0.5"
-                                    >
-                                        <Heart className="w-4 h-4 group-hover:rotate-12 transition-transform" />
-                                        Volunteering  <ArrowDown />
-                                    </a>
-                                </motion.div>
-                            </div>
+                                ))}
+                            </motion.dl>
                         </div>
-                    </div>
+    
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.96 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            transition={{ duration: 0.7, delay: 0.2 }}
+                            className="relative mx-auto w-full max-w-sm"
+                        >
+                            <div className="absolute -inset-3 -z-10 rotate-3 rounded-[2rem] bg-gradient-to-br from-blue-200/60 to-emerald-100/60" />
+                            <div className="relative aspect-square overflow-hidden rounded-3xl border border-white bg-gray-100 shadow-xl">
+                                <Image src="/profile.jpeg" alt="Sudeep Bogati" fill sizes="384px" className="object-cover" priority />
+                            </div>
+                            <div className="absolute -bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap rounded-full border border-gray-200 bg-white/90 px-4 py-2 text-sm shadow-lg backdrop-blur">
+                                <span className="flex items-center gap-1.5 font-medium text-gray-700">
+                                    <span className="relative flex h-2 w-2">
+                                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                                        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                                    </span>
+                                    Available for gigs
+                                </span>
+                                <span className="h-4 w-px bg-gray-200" />
+                                <span className="flex items-center gap-1 text-gray-500">
+                                    <MapPin className="h-3.5 w-3.5" /> Nepal
+                                </span>
+                            </div>
+                        </motion.div>
+                    </section>
                 </div>
                 <div className="flex justify-center mt-8">
                     <motion.div
